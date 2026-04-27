@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZ-Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ebf0ee;
+        }
+        .nav-link {
+        color: #1a1a2e;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 6px 0;
+        display: inline-block;
+        transition: all 0.2s;
+        border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover {
+        transform: translateY(3px);
+        border-bottom: 2px solid #003DA5;
+        color: #003DA5;
+        }
+        .logo {
+        font-family: 'Gasoek One', cursive;
+        font-size: 22px;
+        font-weight: 400;
+        letter-spacing: 3px;
+        color: #003DA5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+   <div style="background-color: white; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e6ef;">
+        <span class="logo">ezplanner</span>
+        <div style="display: flex; gap: 100px;">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="login.html" class="nav-link">Login</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="register.html" class="nav-link">Register</a>
+        </div>
+            <a href="register.html" style="background-color: #003DA5; color: white; text-decoration: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 700; transition: background 0.2s;">Get Started</a>
+   </div>
+
+    <!-- HERO -->
+    <div style="background-color: #eef2fc; padding: 80px 80px; display: flex; justify-content: space-between; align-items: center;  min-height: 74vh;">
+        <div>
+            <h1 style="font-size: 64px; font-weight: 900; margin: 0 0 16px 0; line-height: 1.1;">START YOUR<br><i style="color: #003DA5;">PLANNER</i></h1>
+            <p style="font-size: 16px; color: #555; margin: 0 0 16px 0;">Plan your semester, search courses, build your schedule,<br>and read real student reviews.</p>
+            <p style="font-size: 14px; color: #888; margin: 0 0 30px 0;">Free for all CUNY students</p>
+            <a href="register.html" style="background-color: #1a1a2e; color: white; padding: 14px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; margin-right: 12px;">Get Started</a>
+            <a href="login.html" style="color: #003DA5; font-weight: bold; font-size: 15px; text-decoration: none;">Already have an account? Login</a>
+        </div>
+        <div>
+            <img src="cunylogo.png" alt="CUNY Logo" style="width: 240px;  margin-right: 280px;">
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="background-color: #003DA5; color: white; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%;">
+    <p style="margin: 0; font-size: 13px; letter-spacing: 0.5px;">EZPlanner — Built for CUNY Students by Chaeeun, Sonia, and Sodip</p>
+</div>
+
+</body>
+</html>

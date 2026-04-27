@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZPlanner - My Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f5f9;
+        }
+        h2 { font-size: 18px; color: #003DA5; margin: 0 0 16px 0; }
+        h3 { font-size: 15px; margin: 0 0 10px 0; }
+        hr { border: none; border-top: 1px solid #dde3ee; margin: 18px 0; }
+        input, select, textarea {
+            width: 100%;
+            padding: 9px 12px;
+            margin-bottom: 10px;
+            border: 1px solid #dde3ee;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'DM Sans', Arial, sans-serif;
+            box-sizing: border-box;
+            background-color: #f8fafc;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #003DA5;
+        }
+        label { font-size: 13px; font-weight: bold; color: #555; display: block; margin-bottom: 4px; }
+        button {
+            background-color: #003DA5;
+            color: white;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 12px;
+            font-family: 'DM Sans', Arial, sans-serif;
+        }
+        button:hover { background-color: #002D7A; }
+        textarea { resize: vertical; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div style="background-color: #003DA5; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center;">
+        <a href="index.html" style="color: white; font-size: 20px; font-weight: bold; text-decoration: none;">EZPlanner</a>
+        <div>
+            <span style="color: rgba(255,255,255,0.8); font-size: 14px; margin-right: 16px;">Welcome, <strong id="welcome-name">Student</strong></span>
+           <a href="logout.php" style="color: white; text-decoration: none; padding: 6px 14px; border: 1px solid white; border-radius: 6px;">Logout</a>
+        </div>
+    </div>
+
+    <!-- TWO PANELS -->
+    <div style="display: flex; gap: 20px; padding: 24px 30px; max-width: 1100px; margin: 0 auto; min-height: 90vh;">
+
+        <!-- LEFT PANEL -->
+        <div style="background-color: white; border-radius: 8px; padding: 24px; flex: 1; border: 1px solid #dde3ee;">
+            <h2>Semester Planner</h2>
+
+            <input type="text" id="course-search" placeholder="Search a course (e.g. CSC 350)" oninput="showReviews(this.value)">
+            <button id="search-btn">Search</button>
+
+            <div style="display: flex; gap: 8px;">
+                <select id="filter-time" style="flex: 1;">
+                    <option value="">Any Time</option>
+                    <option value="morning">Morning</option>
+                    <option value="afternoon">Afternoon</option>
+                    <option value="evening">Evening</option>
+                </select>
+                <select id="filter-format" style="flex: 1;">
+                    <option value="">Any Format</option>
+                    <option value="in-person">In-Person</option>
+                    <option value="online">Online</option>
+                    <option value="hybrid">Hybrid</option>
+                </select>
+            </div>
+
+            <div id="search-results">
+                <p style="color: #bbb; font-style: italic; text-align: center; padding: 16px 0;">Search for a course above.</p>
+            </div>
+
+            <hr>
+
+            <h3>My Plan</h3>
+            <div style="background-color: #eef2fc; border: 1px solid #dde3ee; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px;">
+                <span id="credit-count" style="font-size: 24px; font-weight: bold; color: #003DA5;">0</span> credits —
+                <span id="credit-status" style="font-weight: bold;">No courses added yet</span>
+            </div>
+            <ul id="planned-courses" style="list-style: none; padding: 0; margin: 0;"></ul>
+            <button id="save-plan-btn" style="width:100%; margin-top:12px;">Save My Plan</button>
+            <p id="save-message" style="display:none; padding:10px; border-radius:6px; font-size:14px; margin-top:8px;"></p>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div style="background-color: white; border-radius: 8px; padding: 24px; flex: 1; border: 1px solid #dde3ee;">
+            <h2>Course Reviews</h2>
+
+            <div id="reviews-display">
+                <p style="color: #bbb; font-style: italic; text-align: center; padding: 16px 0;">Click a course to see its reviews.</p>
+            </div>
+
+            <hr>
+
+            <h3>Leave a Review</h3>
+
+            <label>Course Name</label>
+            <input type="text" id="review-course" placeholder="e.g. CSC 350">
+            <label>Professor Name</label>
+            <input type="text" id="review-professor-name" placeholder="e.g. Maryam Vatankhah">
+            <div id="prof-suggestions" style="display:none; background:white; border:1px solid #e0e6ef; border-radius:6px; margin-top:-8px; margin-bottom:10px; max-height:180px; overflow-y:auto; box-shadow:0 4px 12px rgba(0,0,0,0.08);"></div>
+
+            <label>Professor Rating</label>
+            <select id="rating-professor">
+                <option value="5 - Amazing">5 - Amazing</option>
+                <option value="4 - Good">4 - Good</option>
+                <option value="3 - Okay">3 - Okay</option>
+                <option value="2 - Bad">2 - Bad</option>
+                <option value="1 - Avoid">1 - Avoid</option>
+            </select>
+
+            <label>Workload</label>
+            <select id="rating-workload">
+                <option value="Minimal">Minimal</option>
+                <option value="Light">Light</option>
+                <option value="Medium">Medium</option>
+                <option value="Heavy">Heavy</option>
+                <option value="Extreme">Extreme</option>
+            </select>
+
+            <label>Difficulty</label>
+            <select id="rating-difficulty">
+                <option value="Chill">Chill</option>
+                <option value="Manageable">Manageable</option>
+                <option value="Average">Average</option>
+                <option value="Tough">Tough</option>
+                <option value="Brutal">Brutal</option>
+            </select>
+
+
+            <label>Add Your Review</label>
+            <textarea id="review-comment" rows="3" placeholder="Share your experience..."></textarea>
+
+            <button id="submit-review-btn" style="width: 100%;">Submit Review</button>
+
+            <p id="review-message" style="display: none; padding: 10px; border-radius: 6px; font-size: 14px;"></p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div style="background-color: #003DA5; color: rgba(255,255,255,0.8); text-align: center; padding: 16px; margin-top: 20px;">
+        <p style="margin: 0;">EZPlanner — Built for CUNY Students by Chaeeun, Sonia, and Sodip</p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
